@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ONC Speed — Nível B</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#080b16;
+    color:#fff;
+    min-height:100vh;
+}
+
+button{
+    font-family:inherit;
+}
+
+.hidden{
+    display:none!important;
+}
+
+/* =========================
+   TELA INICIAL
+========================= */
+
+#menu{
+    min-height:100vh;
+    background:
+        radial-gradient(circle at 20% 20%,#243b8f 0,transparent 30%),
+        radial-gradient(circle at 80% 70%,#6d1e8c 0,transparent 30%),
+        #080b16;
+    padding:30px 15px;
+}
+
+.logo{
+    text-align:center;
+    padding:35px 10px;
+}
+
+.logo h1{
+    font-size:52px;
+    font-weight:900;
+    letter-spacing:3px;
+    text-shadow:0 0 25px #3867ff;
+}
+
+.logo h1 span{
+    color:#39d9ff;
+}
+
+.logo p{
+    color:#aeb8d8;
+    margin-top:8px;
+    font-size:17px;
+}
+
+.menu-container{
+    max-width:1100px;
+    margin:auto;
+}
+
+.menu-title{
+    text-align:center;
+    margin:20px 0;
+    font-size:22px;
+}
+
+.modes{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:18px;
+}
+
+.mode{
+    border:1px solid #273152;
+    background:rgba(20,26,48,.92);
+    border-radius:20px;
+    padding:25px;
+    cursor:pointer;
+    transition:.2s;
+    text-align:center;
+}
+
+.mode:hover{
+    transform:translateY(-6px);
+    border-color:#4e7cff;
+    box-shadow:0 0 30px rgba(55,105,255,.25);
+}
+
+.mode .icon{
+    font-size:48px;
+    margin-bottom:12px;
+}
+
+.mode h2{
+    margin-bottom:8px;
+}
+
+.mode p{
+    color:#9ca8ca;
+    font-size:14px;
+    line-height:1.5;
+}
+
+.mode.impossible{
+    border-color:#8e1d43;
+    background:linear-gradient(145deg,#211020,#130b16);
+}
+
+.mode.impossible:hover{
+    border-color:#ff356d;
+    box-shadow:0 0 30px rgba(255,40,100,.25);
+}
+
+.subjects{
+    margin-top:30px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:12px;
+}
+
+.subject{
+    padding:18px;
+    background:#11182b;
+    border:1px solid #293455;
+    border-radius:15px;
+    text-align:center;
+    cursor:pointer;
+    transition:.2s;
+    font-weight:bold;
+}
+
+.subject:hover{
+    transform:scale(1.03);
+    border-color:#4d7cff;
+    background:#17213b;
+}
+
+/* =========================
+   JOGO
+========================= */
+
+#game{
+    min-height:100vh;
+    background:#080b16;
+}
+
+.topbar{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:rgba(8,11,22,.94);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid #252d48;
+    padding:12px 18px;
+}
+
+.top-info{
+    max-width:1000px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.game-name{
+    font-weight:bold;
+    color:#43d7ff;
+}
+
+.stats{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+}
+
+.stat{
+    background:#131a2d;
+    border:1px solid #283354;
+    border-radius:10px;
+    padding:7px 12px;
+    font-size:13px;
+}
+
+.progress{
+    height:5px;
+    background:#171e32;
+    margin-top:10px;
+}
+
+.progress-bar{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#26c6ff,#7c4dff);
+    transition:.3s;
+}
+
+.game-container{
+    max-width:900px;
+    margin:auto;
+    padding:25px 15px 60px;
+}
+
+.question-card{
+    background:#11182b;
+    border:1px solid #273251;
+    border-radius:22px;
+    padding:28px;
+    box-shadow:0 15px 45px rgba(0,0,0,.25);
+}
+
+.question-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+}
+
+.badge{
+    background:#1d315e;
+    color:#5fdcff;
+    border-radius:20px;
+    padding:7px 12px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.question-number{
+    color:#7783a7;
+    font-size:14px;
+}
+
+.question-text{
+    font-size:21px;
+    line-height:1.55;
+    margin-bottom:25px;
+}
+
+.options{
+    display:grid;
+    gap:12px;
+}
+
+.option{
+    width:100%;
+    text-align:left;
+    padding:16px;
+    border-radius:13px;
+    border:1px solid #2c3757;
+    background:#151d32;
+    color:#fff;
+    cursor:pointer;
+    font-size:16px;
+    transition:.15s;
+}
+
+.option:hover:not(:disabled){
+    background:#1b2947;
+    border-color:#4b78ff;
+    transform:translateX(3px);
+}
+
+.option.correct{
+    background:#0c3929;
+    border-color:#20c982;
+    color:#6ff0b7;
+}
+
+.option.wrong{
+    background:#421827;
+    border-color:#ff416d;
+    color:#ff8ca8;
+}
+
+.option:disabled{
+    cursor:default;
+}
+
+.explanation{
+    margin-top:20px;
+    padding:18px;
+    border-radius:14px;
+    background:#0d1323;
+    border-left:4px solid #ff426d;
+    line-height:1.6;
+    color:#cbd3ea;
+}
+
+.explanation strong{
+    color:#ff6586;
+}
+
+.next{
+    margin-top:20px;
+    width:100%;
+    padding:15px;
+    border:0;
+    border-radius:12px;
+    background:linear-gradient(90deg,#356cff,#704dff);
+    color:white;
+    font-weight:bold;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.next:hover{
+    filter:brightness(1.15);
+}
+
+.back{
+    margin-top:12px;
+    width:100%;
+    padding:11px;
+    border:1px solid #293454;
+    border-radius:10px;
+    background:#10162a;
+    color:#aab5d5;
+    cursor:pointer;
+}
+
+/* =========================
+   IMPOSSÍVEL
+========================= */
+
+.impossible-game{
+    background:
+        radial-gradient(circle at 50% 0,#3b0d28 0,transparent 30%),
+        #08070d;
+}
+
+.impossible-game .question-card{
+    border-color:#66203b;
+    box-shadow:0 0 45px rgba(255,20,90,.08);
+}
+
+.impossible-title{
+    color:#ff4779;
+    font-weight:900;
+}
+
+.lives{
+    color:#ff537d;
+}
+
+/* =========================
+   RESULTADO
+========================= */
+
+#result{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:
+        radial-gradient(circle at 50% 20%,#213a86,transparent 35%),
+        #080b16;
+}
+
+.result-card{
+    max-width:600px;
+    width:100%;
+    background:#11182b;
+    border:1px solid #293455;
+    border-radius:25px;
+    padding:40px;
+    text-align:center;
+}
+
+.result-card h1{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.final-score{
+    font-size:65px;
+    font-weight:900;
+    color:#42d9ff;
+    margin:15px 0;
+}
+
+.result-message{
+    color:#aeb8d5;
+    line-height:1.6;
+}
+
+.result-buttons{
+    display:grid;
+    gap:10px;
+    margin-top:25px;
+}
+
+.result-buttons button{
+    padding:14px;
+    border:0;
+    border-radius:12px;
+    cursor:pointer;
+    background:#2965ff;
+    color:#fff;
+    font-weight:bold;
+}
+
+@media(max-width:600px){
+
+    .logo h1{
+        font-size:36px;
+    }
+
+    .question-card{
+        padding:20px;
+    }
+
+    .question-text{
+        font-size:18px;
+    }
+
+    .top-info{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .stats{
+        justify-content:flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     MENU
+========================= -->
+
+<section id="menu">
+
+    <div class="logo">
+        <h1>ONC <span>SPEED</span></h1>
+        <p>Nível B • 8º e 9º anos</p>
+    </div>
+
+    <div class="menu-container">
+
+        <h2 class="menu-title">Escolha o modo de jogo</h2>
+
+        <div class="modes">
+
+            <div class="mode" onclick="startGame('caos')">
+                <div class="icon">🌪️</div>
+                <h2>Modo Caos</h2>
+                <p>
+                    Todas as matérias misturadas.
+                    Responda o maior número possível de questões.
+                </p>
+            </div>
+
+            <div class="mode impossible" onclick="startGame('impossivel')">
+                <div class="icon">☠️</div>
+                <h2>Modo Impossível</h2>
+                <p>
+                    Questões mais difíceis, textos maiores,
+                    pegadinhas e uma regra brutal:
+                    <b>errou = volta para o início.</b>
+                </p>
+            </div>
+
+        </div>
+
+        <h2 class="menu-title">Ou escolha uma matéria</h2>
+
+        <div class="subjects">
+
+            <div class="subject" onclick="startGame('Química')">
+                ⚗️<br>Química
+            </div>
+
+            <div class="subject" onclick="startGame('Física')">
+                ⚡<br>Física
+            </div>
+
+            <div class="subject" onclick="startGame('Biologia')">
+                🧬<br>Biologia
+            </div>
+
+            <div class="subject" onclick="startGame('Astronomia')">
+                🌌<br>Astronomia
+            </div>
+
+            <div class="subject" onclick="startGame('História')">
+                📜<br>História
+            </div>
+
+            <div class="subject" onclick="startGame('Matemática')">
+                📐<br>Matemática
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =========================
+     JOGO
+========================= -->
+
+<section id="game" class="hidden">
+
+    <div class="topbar">
+
+        <div class="top-info">
+
+            <div class="game-name" id="modeName">
+                ONC SPEED
+            </div>
+
+            <div class="stats">
+
+                <div class="stat">
+                    Questão:
+                    <b id="questionCounter">1/60</b>
+                </div>
+
+                <div class="stat">
+                    Pontos:
+                    <b id="score">0</b>
+                </div>
+
+                <div class="stat">
+                    🔥 <b id="streak">0</b>
+                </div>
+
+                <div class="stat lives hidden" id="lives">
+                    ❤️ 1 tentativa
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+    </div>
+
+    <div class="game-container">
+
+        <div class="question-card">
+
+            <div class="question-header">
+
+                <span class="badge" id="subjectBadge">
+                    Química
+                </span>
+
+                <span class="question-number" id="qNumber">
+                    Questão 1
+                </span>
+
+            </div>
+
+            <div class="question-text" id="questionText"></div>
+
+            <div class="options" id="options"></div>
+
+            <div id="explanation"></div>
+
+            <button class="next hidden" id="nextButton" onclick="nextQuestion()">
+                Próxima questão →
+            </button>
+
+            <button class="back" onclick="backToMenu()">
+                ← Voltar ao menu
+            </button>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =========================
+     RESULTADO
+========================= -->
+
+<section id="result" class="hidden">
+
+    <div class="result-card">
+
+        <h1 id="resultTitle">
+            🎉 Parabéns!
+        </h1>
+
+        <div class="final-score" id="finalScore">
+            0
+        </div>
+
+        <p class="result-message" id="resultMessage"></p>
+
+        <div class="result-buttons">
+
+            <button onclick="restartGame()">
+                🔄 Jogar novamente
+            </button>
+
+            <button onclick="backToMenu()">
+                🏠 Voltar ao menu
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+/* =========================================================
+   BANCO PRINCIPAL — 60 QUESTÕES
+========================================================= */
+
+const questions = [
+
+/* ================= QUÍMICA ================= */
+
+{
+subject:"Química",
+title:"2023 • Q1",
+question:"Monocamada de ácido esteárico: área superficial de 7,40 cm², massa de 1,70 μg e densidade de 0,85 g/cm³. Qual é aproximadamente o comprimento da molécula?",
+options:[
+"27 Å",
+"15 Å",
+"20 Å",
+"34 Å",
+"42 Å"
+],
+answer:0,
+explanation:"A massa deve ser convertida para gramas e, usando a densidade, obtemos o volume. Como a camada ocupa a área de 7,40 cm², dividimos o volume pela área para encontrar a espessura. O resultado é aproximadamente 20 Å. Portanto, a alternativa correta é a C."
+},
+
+{
+subject:"Química",
+title:"2023 • Q2",
+question:"Sobre o aparelho Soxhlet, assinale a alternativa INCORRETA.",
+options:[
+"O ciclo de vaporização, condensação, extração e sifonagem se repete.",
+"A vidraria superior é o condensador.",
+"Vaporização e condensação ocorrem na mesma temperatura.",
+"A drenagem está relacionada aos vasos comunicantes.",
+"O solvente aquecido facilita a extração."
+],
+answer:0,
+explanation:"O funcionamento do Soxhlet envolve vaporização do solvente, condensação, contato com a amostra e posterior sifonagem. A alternativa A não é a incorreta no funcionamento real. A questão original depende da interpretação da montagem apresentada. Em um simulado baseado apenas no texto, confira o esquema do Soxhlet antes de responder."
+},
+
+{
+subject:"Química",
+title:"2023 • Q3",
+question:"Um picnômetro vazio pesa 22,4532 g; com água, 45,6432 g; com acetona, 40,6596 g; com a solução, 45,1448 g. A água tem densidade 0,9986 g/mL. Qual o teor de acetona em volume?",
+options:[
+"10%",
+"15%",
+"20%",
+"25%",
+"30%"
+],
+answer:2,
+explanation:"Primeiro encontramos o volume do picnômetro pela massa de água e sua densidade. Depois calculamos a densidade da mistura e relacionamos as massas e volumes dos componentes. O resultado aproximado corresponde a 20%, alternativa C."
+},
+
+{
+subject:"Química",
+title:"2023 • Q4",
+question:"Sobre o conhecimento atual da estrutura atômica e dos elementos químicos, assinale a correta.",
+options:[
+"Elementos diferentes podem ter o mesmo número de nêutrons e diferentes números de massa.",
+"Elemento é definido pela mesma configuração eletrônica.",
+"Isótopos podem pertencer a elementos diferentes.",
+"Alterações apenas na eletrosfera transformam um elemento em outro.",
+"Reações químicas produzem novos elementos."
+],
+answer:0,
+explanation:"O elemento químico é definido pelo número de prótons, chamado número atômico. Portanto, elementos diferentes podem ter o mesmo número de nêutrons, mas terão números de prótons diferentes e, consequentemente, números de massa diferentes."
+},
+
+{
+subject:"Química",
+title:"2022 • Q1",
+question:"Na filtração a vácuo, assinale a alternativa correta.",
+options:[
+"É indicada quando o sólido entope o filtro.",
+"A diferença de pressão acelera a filtração.",
+"Não precisa de papel de filtro.",
+"É mais lenta que a filtração comum.",
+"Separa sólido dissolvido apenas ajustando a pressão."
+],
+answer:1,
+explanation:"Na filtração a vácuo, uma diferença de pressão é criada através do filtro. Essa diferença faz o líquido atravessar o filtro mais rapidamente, acelerando a separação."
+},
+
+{
+subject:"Química",
+title:"2022 • Q2",
+question:"Água fervida a 99,5 °C parou de ferver; ao colocar gelo sobre o vidro que cobria o béquer, voltou a ferver. Assinale a correta.",
+options:[
+"O resfriamento diminuiu a pressão sobre a água.",
+"O experimento necessariamente foi ao nível do mar.",
+"Apenas na primeira ebulição a pressão de vapor igualou a pressão aplicada.",
+"Água e álcool ferveriam na mesma temperatura.",
+"Béquer não pode ser aquecido."
+],
+answer:0,
+explanation:"Ao resfriar o vapor acima da água, parte dele condensa. Isso reduz a pressão interna sobre o líquido. Com uma pressão menor, a água consegue atingir a condição de ebulição novamente mesmo sem aumentar sua temperatura."
+},
+
+{
+subject:"Química",
+title:"2022 • Q3",
+question:"Uma piscina cilíndrica de raio e altura 1 m foi preenchida a 95%. A densidade da água é 1,00 g/cm³ e a mistura final deve ter 1,20 g/cm³. Qual massa aproximada de sal foi adicionada?",
+options:[
+"600 kg",
+"650 kg",
+"500 kg",
+"750 kg",
+"550 kg"
+],
+answer:0,
+explanation:"O volume do cilindro é πr²h. Como ele está 95% cheio, calculamos a massa de água. Em seguida usamos a densidade final desejada para determinar a massa total da solução. A diferença entre a massa final e a massa inicial de água fornece aproximadamente 600 kg de sal."
+},
+
+{
+subject:"Química",
+title:"2022 • Q4",
+question:"Em um gráfico de aquecimento de uma substância pura, com pressão constante, o sistema evolui A→B→C→D→E. Assinale a correta.",
+options:[
+"Não é possível saber se a substância é simples ou composta.",
+"B→C é ebulição.",
+"A→B não tem variação de temperatura.",
+"Há mudanças de fase em A→B e C→D.",
+"As temperaturas dos patamares independem da pressão."
+],
+answer:0,
+explanation:"Um gráfico de aquecimento permite identificar mudanças de fase pelos patamares de temperatura. Porém, apenas esse comportamento não permite determinar se a substância é simples ou composta. Por isso, A é a alternativa correta."
+},
+
+/* ================= HISTÓRIA ================= */
+
+{
+subject:"História",
+title:"2023 • Q5",
+question:"O Massacre de Manguinhos ocorreu em 1970, durante a ditadura militar, quando dez pesquisadores do Instituto Oswaldo Cruz foram cassados. O episódio indica:",
+options:[
+"controle e repressão em diferentes áreas da sociedade.",
+"apoio ao desenvolvimento científico.",
+"perseguição específica às mulheres cientistas.",
+"democratização do conhecimento.",
+"expansão do ensino científico."
+],
+answer:0,
+explanation:"Durante a ditadura militar brasileira, a repressão atingiu universidades, instituições científicas e diversos setores da sociedade. O episódio de Manguinhos demonstra justamente essa interferência política e repressiva."
+},
+
+{
+subject:"História",
+title:"2023 • Q6",
+question:"A Comissão Científica Exploradora das Províncias do Norte, apoiada por D. Pedro II, buscava produzir conhecimento brasileiro. Sobre ciência no Segundo Reinado e expedições do século XIX, assinale a alternativa correta.",
+options:[
+"I e IV estão corretas.",
+"III e IV são incorretas.",
+"II e III estão corretas.",
+"I e II estão incorretas.",
+"Somente IV está correta."
+],
+answer:0,
+explanation:"A Comissão Científica Exploradora tinha como objetivo conhecer e estudar diferentes regiões do Brasil, contribuindo para a produção científica nacional durante o Segundo Reinado."
+},
+
+{
+subject:"História",
+title:"2023 • Q7",
+question:"Uma tabela de escravizados possuía item para avaliar a aptidão para o trabalho. Isso revela que a exploração da mão de obra escravizada era:",
+options:[
+"peça fundamental na economia colonial e imperial.",
+"mais urbana que rural.",
+"essencialmente masculina.",
+"considerada uma ferramenta, desumanizando os escravizados.",
+"restrita a africanos."
+],
+answer:0,
+explanation:"A escravidão foi fundamental para a economia brasileira durante séculos. Além disso, avaliações de 'aptidão' mostram a transformação de pessoas escravizadas em mercadorias e instrumentos de trabalho, revelando a profunda desumanização do sistema."
+},
+
+{
+subject:"História",
+title:"2023 • Q8",
+question:"A perseguição à Enciclopédia e a Voltaire permite compreender o governo francês do período como:",
+options:[
+"absolutismo monárquico.",
+"teocentrismo imperial.",
+"monarquia constitucional.",
+"democracia participativa.",
+"monarquia feudal."
+],
+answer:0,
+explanation:"A censura e perseguição às ideias iluministas ocorreram em um contexto de monarquia absolutista. O poder político estava concentrado no rei, e críticas às estruturas existentes podiam ser reprimidas."
+},
+
+{
+subject:"História",
+title:"2022 • Q5",
+question:"A gravura de um navio negreiro, relacionada à economia brasileira entre os séculos XV e XIX, indica:",
+options:[
+"dependência da escravização de africanos.",
+"imigração italiana e alemã.",
+"servidão coletiva.",
+"escravidão por dívida.",
+"trabalho assalariado em massa."
+],
+answer:0,
+explanation:"O tráfico atlântico trouxe milhões de africanos escravizados para as Américas. No Brasil, essa mão de obra foi utilizada em atividades econômicas como agricultura, mineração e trabalho doméstico."
+},
+
+{
+subject:"História",
+title:"2022 • Q6",
+question:"A experiência de Joseph Priestley com gás carbônico e água gaseificada ajuda a compreender a dinâmica entre:",
+options:[
+"ciência, indústria e hábitos alimentares.",
+"religião, bebidas e filosofia.",
+"pesquisa, cristianismo e bebidas.",
+"laboratório, indústria e humanismo.",
+"religião, química e literatura."
+],
+answer:0,
+explanation:"A produção de água gaseificada mostra como descobertas científicas podem ser aplicadas pela indústria e também modificar hábitos de consumo da sociedade."
+},
+
+{
+subject:"História",
+title:"2022 • Q7",
+question:"Cartazes britânico e norte-americano da Primeira Guerra Mundial pediam participação da população. Eles:",
+options:[
+"evidenciam o papel da propaganda nacionalista na mobilização.",
+"buscavam somente especialistas militares.",
+"mostravam que havia soldados suficientes.",
+"eram destinados apenas a militares.",
+"difundiam olhar crítico aos governos."
+],
+answer:0,
+explanation:"Durante a Primeira Guerra Mundial, governos utilizaram propaganda para estimular o alistamento, aumentar o apoio popular e fortalecer sentimentos nacionalistas."
+},
+
+{
+subject:"História",
+title:"2022 • Q8",
+question:"As doenças e condições de vida dos africanos escravizados indicam:",
+options:[
+"vulnerabilidade social e biológica relacionada ao trabalho compulsório.",
+"políticas públicas eficazes.",
+"cuidados dos senhores com a saúde.",
+"falta de solidariedade entre escravizados.",
+"que barbeiros necessariamente ampliavam epidemias."
+],
+answer:0,
+explanation:"As condições de trabalho, alimentação, transporte e moradia impostas às pessoas escravizadas aumentavam sua vulnerabilidade a doenças e agravavam problemas de saúde."
+},
+
+{
+subject:"História",
+title:"2022 • Q20",
+question:"Galileu observou crateras e montanhas na Lua, satélites de Júpiter e fases de Vênus. Sobre essas observações, quais afirmações estão corretas?",
+options:[
+"Todas.",
+"Somente I.",
+"I e II.",
+"II e III.",
+"Nenhuma."
+],
+answer:0,
+explanation:"As observações telescópicas de Galileu ajudaram a questionar o modelo geocêntrico. As irregularidades da Lua, os satélites de Júpiter e as fases de Vênus forneceram evidências importantes para a astronomia moderna."
+},
+
+/* ================= ASTRONOMIA ================= */
+
+{
+subject:"Astronomia",
+title:"2023 • Q9",
+question:"Em Marte, o satélite Fobos passa em frente ao Sol. Que tipo de eclipse é observado?",
+options:[
+"Anular",
+"Total",
+"Parcial",
+"Híbrido",
+"Lunar"
+],
+answer:2,
+explanation:"O eclipse é observado em Marte, e Fobos passa diante do Sol. Como Fobos é pequeno em comparação com o disco solar visto de Marte, ele não cobre totalmente o Sol. Portanto, trata-se de um eclipse parcial."
+},
+
+{
+subject:"Astronomia",
+title:"2023 • Q10",
+question:"Sobre poluição luminosa, qual tipo de poste é considerado adequado para reduzir a emissão de luz para o céu?",
+options:[
+"C",
+"B",
+"A",
+"D",
+"E"
+],
+answer:3,
+explanation:"O objetivo de um sistema adequado de iluminação é direcionar a luz para o chão e evitar que ela seja desperdiçada para o céu. Na classificação apresentada na questão original, a alternativa D representa o modelo adequado."
+},
+
+{
+subject:"Astronomia",
+title:"2023 • Q11",
+question:"Pela Primeira Lei de Kepler e pela comparação dos tamanhos aparentes do Sol no periélio e afélio dos planetas rochosos, assinale a correta.",
+options:[
+"Mercúrio tem a órbita mais achatada.",
+"Mercúrio e Marte têm achatamentos semelhantes.",
+"Vênus é mais achatada que a Terra.",
+"Vênus tem órbita circular.",
+"Terra é mais achatada que Marte."
+],
+answer:0,
+explanation:"A Primeira Lei de Kepler descreve órbitas elípticas. Entre os planetas rochosos, Mercúrio apresenta a maior excentricidade orbital, ou seja, sua órbita é a mais alongada."
+},
+
+{
+subject:"Astronomia",
+title:"2023 • Q12",
+question:"Em 23/05/2023 ocorreu uma conjunção Lua-Vênus em Gêmeos. Considerando o movimento aparente diário da Lua, assinale a alternativa correta.",
+options:[
+"Dois dias depois Vênus continuou em Gêmeos, mas a Lua não.",
+"A mesma conjunção se repetiu dois dias depois.",
+"No dia anterior a Lua estava a leste da posição.",
+"No dia seguinte a Lua estava a oeste.",
+"No dia seguinte Vênus estava a oeste."
+],
+answer:0,
+explanation:"A Lua apresenta um movimento aparente relativamente rápido em relação às estrelas. Por isso, uma conjunção observada em determinado dia não permanece na mesma posição dois dias depois."
+},
+
+{
+subject:"Astronomia",
+title:"2022 • Q9",
+question:"Uma sequência de posições do nascer do Sol mostra posições extremas ao longo do ano. Considerando as estações no hemisfério norte, avalie as afirmações apresentadas no enunciado original.",
+options:[
+"Somente II e III.",
+"Somente III.",
+"Todas.",
+"Somente I, II e III.",
+"Somente IV."
+],
+answer:0,
+explanation:"As posições do nascer do Sol mudam ao longo do ano devido à inclinação do eixo terrestre e à translação. A interpretação das posições extremas permite identificar os solstícios e equinócios."
+},
+
+{
+subject:"Astronomia",
+title:"2022 • Q10",
+question:"Pela Segunda Lei de Kepler, um cometa leva 3 anos, 1 mês e 6 dias para varrer 1/21 da área total da órbita. Qual é o período orbital?",
+options:[
+"65,1 anos",
+"66,4 anos",
+"63,8 anos",
+"68,3 anos",
+"61,5 anos"
+],
+answer:1,
+explanation:"Pela Segunda Lei de Kepler, áreas iguais são varridas em tempos iguais. Se 1/21 da área é percorrida em aproximadamente 3,1 anos, multiplicamos esse tempo por 21. O resultado é aproximadamente 65 anos, e a alternativa indicada no material é B."
+},
+
+{
+subject:"Astronomia",
+title:"2022 • Q11",
+question:"Uma estrela tem paralaxe de 8,75 mas com incerteza de 0,25 mas. Pela relação d=1/p, em segundos de arco, sua distância está aproximadamente entre:",
+options:[
+"111 e 118 pc",
+"118 e 121 pc",
+"108 e 111 pc",
+"85 e 90 pc",
+"90 e 108 pc"
+],
+answer:0,
+explanation:"A paralaxe deve ser convertida de milissegundos de arco para segundos de arco. Depois usamos d=1/p. Considerando os limites da incerteza, obtemos aproximadamente a faixa indicada pela alternativa A."
+},
+
+{
+subject:"Astronomia",
+title:"2022 • Q12",
+question:"Comparando a aparência de Órion atualmente e daqui a 50 mil anos, as duas estrelas identificadas com maior movimento próprio são:",
+options:[
+"Meissa e π⁴",
+"χ¹ e π³",
+"Bellatrix e Meissa",
+"Betelgeuse e π⁴",
+"Bellatrix e χ¹"
+],
+answer:1,
+explanation:"O movimento próprio representa o deslocamento aparente de uma estrela no céu em relação às estrelas mais distantes. Ao longo de dezenas de milhares de anos, estrelas com maior movimento próprio podem alterar significativamente a aparência das constelações."
+},
+
+{
+subject:"Astronomia",
+title:"2022 • Q20",
+question:"Galileu observou crateras e montanhas na Lua, satélites de Júpiter e fases de Vênus. Sobre essas observações, quais afirmações estão corretas?",
+options:[
+"Todas.",
+"Somente I.",
+"I e II.",
+"II e III.",
+"Nenhuma."
+],
+answer:0,
+explanation:"As observações de Galileu contribuíram para enfraquecer a ideia de um céu perfeito e imutável e forneceram evidências incompatíveis com algumas interpretações do modelo geocêntrico."
+},
+
+/* ================= BIOLOGIA ================= */
+
+{
+subject:"Biologia",
+title:"2023 • Q13",
+question:"Uma narval come uma lula que comeu um molusco herbívoro. Sobre níveis tróficos, assinale a correta.",
+options:[
+"A narval ocupa o quarto nível trófico.",
+"A narval é quarto nível ao comer lula que comeu peixe carnívoro.",
+"Lula que come peixe carnívoro só pode ser terciária.",
+"Narval é quaternária ao comer lula que comeu crustáceo herbívoro.",
+"Todos os animais predados pela lula são produtores."
+],
+answer:0,
+explanation:"A sequência é: produtor → molusco herbívoro → lula → narval. Assim, o produtor é o primeiro nível, o herbívoro é o segundo, a lula é o terceiro e a narval ocupa o quarto nível trófico."
+},
+
+{
+subject:"Biologia",
+title:"2023 • Q14",
+question:"Sobre as Terras Pretas de Índio e os solos amazônicos, assinale a correta.",
+options:[
+"Povos originários podem ter aproveitado as TPIs para agricultura, mesmo que não tenham causado sua formação.",
+"Todo solo amazônico é muito rico em nutrientes.",
+"Cálcio e fósforo não são importantes para vegetais.",
+"Não existem microrganismos na Amazônia.",
+"A chuva aumenta a concentração de nutrientes livres no solo."
+],
+answer:0,
+explanation:"As Terras Pretas de Índio apresentam características associadas à ocupação humana antiga. Elas podem possuir maior fertilidade que muitos solos amazônicos, mas isso não significa que todo solo amazônico seja naturalmente rico em nutrientes."
+},
+
+{
+subject:"Biologia",
+title:"2023 • Q15",
+question:"Qual alternativa relaciona corretamente um problema visual à formação da imagem e à lente corretiva?",
+options:[
+"Hipermetropia: dificuldade para perto; imagem após a retina; lente convergente.",
+"Miopia: imagem após a retina; lente divergente.",
+"Presbiopia: imagem em vários pontos; lente cilíndrica.",
+"Astigmatismo é causado apenas pelo envelhecimento.",
+"Bifocais são indicadas para miopia e multifocais para astigmatismo."
+],
+answer:0,
+explanation:"Na hipermetropia, a imagem tende a se formar atrás da retina, dificultando principalmente a visão de objetos próximos. A correção utiliza uma lente convergente, que ajuda a trazer o foco para a retina."
+},
+
+{
+subject:"Biologia",
+title:"2023 • Q16",
+question:"Qual alternativa descreve corretamente a puberdade feminina?",
+options:[
+"Mudanças físicas e hormonais que levam à maturidade sexual, incluindo características sexuais secundárias.",
+"Período sem possibilidade de gravidez.",
+"Transição para o fim da idade reprodutiva.",
+"Sem mudanças físicas, apenas produção intensa de gametas.",
+"Menarca significa impossibilidade de gravidez."
+],
+answer:0,
+explanation:"A puberdade é uma fase de mudanças físicas e hormonais. Na puberdade feminina podem ocorrer crescimento corporal, desenvolvimento das características sexuais secundárias e início dos ciclos menstruais."
+},
+
+{
+subject:"Biologia",
+title:"2022 • Q13",
+question:"Qual macronutriente essencial presente na folha é reciclado durante a degradação da clorofila?",
+options:[
+"Nitrogênio",
+"Potássio",
+"Ferro",
+"Sódio",
+"Manganês"
+],
+answer:0,
+explanation:"A molécula de clorofila possui nitrogênio em sua estrutura. Durante a degradação da clorofila, o nitrogênio pode ser remobilizado e reutilizado pela planta."
+},
+
+{
+subject:"Biologia",
+title:"2022 • Q15",
+question:"Uma bactéria captura DNA livre do ambiente usando uma estrutura de superfície. O fenômeno observado é:",
+options:[
+"transformação, com captura por pili.",
+"recombinação, por fímbrias.",
+"conjugação, por pili.",
+"transposição, por fímbrias.",
+"transdução, por flagelos."
+],
+answer:0,
+explanation:"A transformação bacteriana ocorre quando uma bactéria incorpora DNA livre presente no ambiente. Isso é diferente da conjugação, que envolve transferência direta de material genético entre bactérias."
+},
+
+{
+subject:"Biologia",
+title:"2022 • Q16",
+question:"A fixação biológica do nitrogênio teria sido favorecida quando reservas de nitrogênio se tornaram escassas, gerando pressão seletiva. A ideia central é:",
+options:[
+"evolução biológica",
+"convergência adaptativa",
+"lei do uso e desuso",
+"mutações preferenciais",
+"catálise enzimática"
+],
+answer:0,
+explanation:"A ideia descreve seleção natural: uma característica que aumenta a sobrevivência ou reprodução em determinado ambiente pode tornar-se mais frequente ao longo das gerações."
+},
+
+/* ================= FÍSICA ================= */
+
+{
+subject:"Física",
+title:"2023 • Q17",
+question:"Ao aquecer gelo até transformá-lo em água, o que ocorre?",
+options:[
+"A estrutura cristalina se desfaz, mas as moléculas permanecem, pois forças intramoleculares são mais intensas.",
+"As moléculas saem do repouso absoluto.",
+"Átomos migram entre moléculas.",
+"Apenas algumas moléculas recebem calor.",
+"O calor desmonta as moléculas de H₂O."
+],
+answer:0,
+explanation:"Na fusão do gelo, ocorre uma mudança no arranjo das moléculas de água. As ligações e interações responsáveis pela estrutura do sólido são alteradas, mas as moléculas H₂O não são desmontadas em seus átomos."
+},
+
+{
+subject:"Física",
+title:"2023 • Q18",
+question:"Um velocista fictício tenta andar pela lateral de um prédio apenas por causa da alta velocidade. Considerando as leis de Newton, assinale a correta.",
+options:[
+"Sem força que o pressione contra a parede, ele não manteria contato com ela.",
+"Gravidade e ar impediriam necessariamente atingir 50 m.",
+"A velocidade neutraliza diretamente o peso.",
+"O atrito nunca poderia equilibrar o peso.",
+"Descer em movimento uniforme não exige forças."
+],
+answer:0,
+explanation:"Para permanecer em contato com uma parede vertical, é necessário existir uma força normal que mantenha o corpo pressionado contra ela. A velocidade, por si só, não cancela a gravidade."
+},
+
+{
+subject:"Física",
+title:"2023 • Q19",
+question:"Sobre a dinâmica planetária e as leis de Newton, assinale a verdadeira.",
+options:[
+"Sombras de luas em Júpiter podem indicar eclipses solares vistos de Júpiter.",
+"Sem gravidade, planetas fariam órbitas circulares.",
+"O calor solar chega por átomos que vencem a gravidade.",
+"Luas obedecem leis diferentes das dos planetas.",
+"Newton provava o geocentrismo como modelo necessário."
+],
+answer:0,
+explanation:"Quando uma lua passa entre o Sol e Júpiter, sua sombra pode atingir a superfície ou a atmosfera do planeta, produzindo um eclipse solar visto de Júpiter."
+},
+
+{
+subject:"Física",
+title:"2022 • Q17",
+question:"Painéis fotovoltaicos recebem 1000 W/m² por 6 h/dia, com eficiência de 10%. A casa consumiu 683 kWh e a área de painéis indicada na figura do enunciado permite compensação. Qual foi o consumo líquido pago?",
+options:[
+"71 kWh",
+"83 kWh",
+"92 kWh",
+"108 kWh",
+"112 kWh"
+],
+answer:0,
+explanation:"A potência recebida pelos painéis é multiplicada pela área e pela eficiência. Depois convertemos a energia diária para o período considerado e subtraímos a energia produzida do consumo total da casa."
+},
+
+{
+subject:"Física",
+title:"2022 • Q18",
+question:"Marta está em um banheiro fechado de um ônibus. Pela inércia, qual situação ocorre se o ônibus estiver em movimento retilíneo uniforme?",
+options:[
+"A situação 1 permanece.",
+"A situação 2 ocorre ao acelerar.",
+"A situação 3 ocorre ao retardar.",
+"A situação 4 ocorre ao fazer curva para a direita.",
+"A situação 1 só ocorre parado."
+],
+answer:0,
+explanation:"Pela primeira lei de Newton, um corpo tende a manter seu estado de movimento. Se o ônibus está em movimento retilíneo uniforme, não há mudança de velocidade e, portanto, Marta mantém sua situação em relação ao ônibus."
+},
+
+{
+subject:"Física",
+title:"2022 • Q19",
+question:"O efeito fotoelétrico mostra que ondas eletromagnéticas de maior frequência possuem maior energia por fóton. Isso se relaciona ao protetor solar porque:",
+options:[
+"ondas de alta frequência têm maior capacidade de interferir na matéria.",
+"intensidade sempre determina a energia de cada fóton.",
+"longa duração é sempre necessária.",
+"intensidade não altera número de átomos afetados.",
+"efeitos nunca começam instantaneamente."
+],
+answer:0,
+explanation:"A energia de um fóton é dada por E=hf. Portanto, quanto maior a frequência, maior a energia individual de cada fóton. A radiação ultravioleta possui frequência maior que a luz visível e pode causar efeitos biológicos importantes."
+},
+
+/* ================= TREINO ================= */
+
+{
+subject:"Astronomia",
+title:"Treino • Q41",
+question:"Se um planeta está mais próximo do Sol em uma parte da órbita elíptica, de acordo com a 2ª Lei de Kepler ele se move:",
+options:[
+"mais lentamente",
+"mais rapidamente",
+"com velocidade zero",
+"sempre com a mesma velocidade",
+"em linha reta"
+],
+answer:1,
+explanation:"A Segunda Lei de Kepler diz que o planeta varre áreas iguais em tempos iguais. Quando está mais próximo do Sol, ele precisa percorrer um arco maior por unidade de tempo para compensar a distância menor. Portanto, sua velocidade é maior."
+},
+
+{
+subject:"Física",
+title:"Treino • Q42",
+question:"Uma lâmpada de 100 W permanece ligada durante 5 horas. Qual energia ela consome?",
+options:[
+"0,5 kWh",
+"5 kWh",
+"50 kWh",
+"500 kWh",
+"0,05 kWh"
+],
+answer:0,
+explanation:"100 W = 0,1 kW. Multiplicando 0,1 kW por 5 horas, temos 0,5 kWh."
+},
+
+{
+subject:"Química",
+title:"Treino • Q43",
+question:"Qual método é mais adequado para separar areia misturada com água?",
+options:[
+"destilação",
+"filtração",
+"cromatografia",
+"fusão",
+"sublimação"
+],
+answer:1,
+explanation:"A areia é um sólido insolúvel em água. Na filtração, o filtro retém as partículas sólidas enquanto a água atravessa."
+},
+
+{
+subject:"Biologia",
+title:"Treino • Q44",
+question:"Na fotossíntese, as plantas utilizam principalmente:",
+options:[
+"oxigênio e glicose",
+"gás carbônico, água e luz",
+"nitrogênio e oxigênio",
+"glicose e oxigênio",
+"apenas água"
+],
+answer:1,
+explanation:"Na fotossíntese, a planta utiliza principalmente água e gás carbônico, utilizando energia luminosa para produzir matéria orgânica, especialmente glicose."
+},
+
+{
+subject:"Astronomia",
+title:"Treino • Q45",
+question:"O movimento aparente diário do Sol no céu é explicado principalmente pela:",
+options:[
+"rotação da Terra",
+"translação da Lua",
+"rotação do Sol ao redor da Terra",
+"precessão dos equinócios",
+"expansão do Universo"
+],
+answer:0,
+explanation:"A Terra gira em torno de seu próprio eixo. Essa rotação faz com que o Sol pareça nascer no leste e se deslocar pelo céu durante o dia."
+},
+
+{
+subject:"Física",
+title:"Treino • Q46",
+question:"Se a força resultante sobre um corpo é zero, ele pode estar:",
+options:[
+"apenas parado",
+"apenas acelerando",
+"parado ou em movimento retilíneo uniforme",
+"necessariamente em movimento circular",
+"sempre caindo"
+],
+answer:2,
+explanation:"Pela Primeira Lei de Newton, força resultante zero significa aceleração zero. O corpo pode estar parado ou continuar em movimento retilíneo uniforme."
+},
+
+{
+subject:"Química",
+title:"Treino • Q47",
+question:"O número atômico de um elemento corresponde ao número de:",
+options:[
+"nêutrons",
+"prótons",
+"elétrons mais nêutrons",
+"partículas do núcleo",
+"moléculas"
+],
+answer:1,
+explanation:"O número atômico Z é definido pela quantidade de prótons no núcleo. É ele que identifica qual é o elemento químico."
+},
+
+{
+subject:"Biologia",
+title:"Treino • Q48",
+question:"Na mitose, em condições normais, são produzidas:",
+options:[
+"quatro células diferentes",
+"duas células geneticamente semelhantes à célula inicial",
+"gametas",
+"apenas células haploides",
+"uma célula"
+],
+answer:1,
+explanation:"A mitose envolve uma divisão celular que normalmente origina duas células-filhas geneticamente semelhantes à célula que iniciou o processo."
+},
+
+{
+subject:"Astronomia",
+title:"Treino • Q49",
+question:"Quando a Lua fica entre a Terra e o Sol e sua sombra atinge a Terra, ocorre eclipse:",
+options:[
+"lunar",
+"solar",
+"anular lunar",
+"planetário",
+"de Júpiter"
+],
+answer:1,
+explanation:"No eclipse solar, a Lua fica entre a Terra e o Sol. A sombra da Lua é projetada sobre uma parte da superfície terrestre."
+},
+
+{
+subject:"Física",
+title:"Treino • Q50",
+question:"A unidade de potência no Sistema Internacional é:",
+options:[
+"joule",
+"newton",
+"watt",
+"pascal",
+"volt"
+],
+answer:2,
+explanation:"Potência mede a rapidez com que a energia é transferida ou transformada. No Sistema Internacional, sua unidade é o watt (W)."
+},
+
+{
+subject:"Química",
+title:"Treino • Q51",
+question:"Quando uma substância passa diretamente do estado sólido para o gasoso, ocorre:",
+options:[
+"fusão",
+"vaporização",
+"sublimação",
+"condensação",
+"solidificação"
+],
+answer:2,
+explanation:"A passagem direta do estado sólido para o gasoso é chamada sublimação. Um exemplo conhecido é o gelo seco."
+},
+
+{
+subject:"Biologia",
+title:"Treino • Q52",
+question:"Qual organela é conhecida por produzir grande parte do ATP celular?",
+options:[
+"ribossomo",
+"mitocôndria",
+"núcleo",
+"lisossomo",
+"vacúolo"
+],
+answer:1,
+explanation:"As mitocôndrias realizam etapas da respiração celular aeróbica e são responsáveis pela produção de grande parte do ATP utilizado pela célula."
+},
+
+{
+subject:"Astronomia",
+title:"Treino • Q53",
+question:"A estrela mais próxima do Sistema Solar, depois do Sol, é:",
+options:[
+"Sirius",
+"Betelgeuse",
+"Proxima Centauri",
+"Vega",
+"Polaris"
+],
+answer:2,
+explanation:"Proxima Centauri é a estrela mais próxima do Sol, localizada a pouco mais de quatro anos-luz de distância."
+},
+
+{
+subject:"Física",
+title:"Treino • Q54",
+question:"Se a massa de um corpo dobra e a aceleração permanece igual, pela segunda lei de Newton sua força resultante:",
+options:[
+"cai pela metade",
+"permanece igual",
+"dobra",
+"zera",
+"quadruplica"
+],
+answer:2,
+explanation:"Pela Segunda Lei de Newton, F = m·a. Se a aceleração não muda e a massa dobra, a força resultante também dobra."
+},
+
+{
+subject:"Química",
+title:"Treino • Q55",
+question:"Uma solução com pH 3 é, em relação a uma solução de pH 7:",
+options:[
+"mais ácida",
+"mais básica",
+"neutra",
+"igualmente ácida",
+"sem diferença de acidez"
+],
+answer:0,
+explanation:"Quanto menor o pH, maior a acidez. Uma solução de pH 3 é ácida, enquanto pH 7 representa, aproximadamente, neutralidade."
+},
+
+{
+subject:"Biologia",
+title:"Treino • Q56",
+question:"Em uma cadeia alimentar, os produtores ocupam normalmente o:",
+options:[
+"primeiro nível trófico",
+"segundo",
+"terceiro",
+"quarto",
+"último"
+],
+answer:0,
+explanation:"Os produtores, como plantas e algas, produzem matéria orgânica a partir de recursos inorgânicos e energia. Por isso ocupam o primeiro nível trófico."
+},
+
+{
+subject:"Astronomia",
+title:"Treino • Q57",
+question:"As estações do ano acontecem principalmente devido à combinação de:",
+options:[
+"distância fixa da Lua e rotação",
+"inclinação do eixo terrestre e translação",
+"fases da Lua",
+"rotação do Sol",
+"eclipses"
+],
+answer:1,
+explanation:"As estações são consequência principalmente da inclinação do eixo de rotação da Terra em relação ao plano orbital combinada com a translação ao redor do Sol."
+},
+
+{
+subject:"Física",
+title:"Treino • Q58",
+question:"Uma lente convergente é normalmente utilizada para corrigir:",
+options:[
+"miopia",
+"hipermetropia",
+"daltonismo",
+"surdez",
+"astigmatismo sempre"
+],
+answer:1,
+explanation:"Na hipermetropia, a lente convergente ajuda a fazer os raios convergirem antes, permitindo que o sistema óptico do olho forme a imagem sobre a retina."
+},
+
+{
+subject:"Química",
+title:"Treino • Q59",
+question:"Na tabela periódica, elementos de uma mesma coluna geralmente apresentam:",
+options:[
+"propriedades químicas semelhantes",
+"a mesma massa",
+"o mesmo número de nêutrons",
+"o mesmo número de camadas",
+"o mesmo número de isótopos"
+],
+answer:0,
+explanation:"Elementos de uma mesma família ou grupo possuem configurações eletrônicas de valência semelhantes, o que faz com que apresentem propriedades químicas parecidas."
+},
+
+{
+subject:"Biologia",
+title:"Treino • Q60",
+question:"A meiose é importante porque:",
+options:[
+"produz duas células idênticas para crescimento",
+"produz gametas com redução do número de cromossomos e aumenta a variabilidade genética",
+"impede toda mutação",
+"produz apenas células somáticas",
+"duplica indefinidamente o DNA"
+],
+answer:1,
+explanation:"A meiose reduz o número de cromossomos pela metade na formação dos gametas e promove variabilidade genética por mecanismos como crossing-over e segregação independente."
+}
+
+];
+
+
+/* =========================================================
+   QUESTÕES ADICIONAIS PARA O MODO IMPOSSÍVEL
+   Elas são modificadas para exigir mais raciocínio.
+========================================================= */
+
+const impossibleQuestions = [
+
+{
+subject:"Química",
+question:"Um estudante afirma: 'Se uma substância ferve a uma temperatura menor, então ela necessariamente recebeu mais calor do que antes'. Considere um líquido submetido a uma redução da pressão externa. Qual análise é mais adequada?",
+options:[
+"A afirmação está correta porque diminuir a pressão sempre aumenta a temperatura de ebulição.",
+"A afirmação está errada: a redução da pressão pode diminuir a temperatura necessária para a ebulição.",
+"A afirmação está correta porque o ponto de ebulição depende somente da quantidade de líquido.",
+"A afirmação está correta porque o calor específico determina sozinho a temperatura de ebulição.",
+"A afirmação está errada porque a ebulição não depende da pressão."
+],
+answer:1,
+explanation:"A temperatura de ebulição depende da pressão externa. Quando a pressão diminui, o líquido pode atingir a condição de ebulição a uma temperatura menor. Portanto, temperatura de ebulição e quantidade de calor recebido não podem ser confundidas."
+},
+
+{
+subject:"Física",
+question:"Um aluno está em um ônibus que inicialmente se desloca em linha reta com velocidade constante. De repente, o motorista freia. Sem considerar detalhes do banco ou do cinto, qual tendência explica melhor o movimento do corpo do aluno?",
+options:[
+"O corpo tende a continuar com a mesma velocidade que possuía antes da frenagem.",
+"O corpo imediatamente passa a se mover para trás porque a gravidade mudou.",
+"O corpo para exatamente no mesmo instante que o ônibus.",
+"O corpo acelera para trás devido à Primeira Lei de Newton.",
+"O corpo perde sua massa durante a frenagem."
+],
+answer:0,
+explanation:"A inércia faz com que o corpo tenda a manter seu estado de movimento. Como o ônibus reduz sua velocidade, o corpo tende inicialmente a continuar com a velocidade que tinha antes da frenagem."
+},
+
+{
+subject:"Biologia",
+question:"Uma cadeia alimentar é representada por: capim → gafanhoto → sapo → cobra → gavião. Um estudante afirma que retirar os produtores não alteraria imediatamente os consumidores porque eles poderiam simplesmente continuar obtendo energia do ambiente. Qual é o problema dessa afirmação?",
+options:[
+"Consumidores conseguem produzir glicose diretamente da luz.",
+"A energia química que sustenta a cadeia depende principalmente da produção de matéria orgânica pelos produtores.",
+"Apenas os decompositores precisam dos produtores.",
+"A energia aparece espontaneamente quando os consumidores caçam.",
+"Produtores ocupam o último nível trófico."
+],
+answer:1,
+explanation:"Os produtores são a principal porta de entrada de energia para a maioria dos ecossistemas. Eles transformam energia luminosa em energia química armazenada na matéria orgânica, que sustenta os níveis tróficos seguintes."
+},
+
+{
+subject:"Astronomia",
+question:"Imagine dois planetas com órbitas elípticas ao redor da mesma estrela. Em determinado instante, ambos estão à mesma distância da estrela, mas o planeta A está se aproximando do periélio enquanto o planeta B está se afastando dele. O que necessariamente pode ser concluído pela Segunda Lei de Kepler?",
+options:[
+"Os dois possuem obrigatoriamente a mesma velocidade.",
+"Os dois possuem obrigatoriamente velocidades opostas.",
+"A velocidade de cada planeta varia ao longo da órbita, sendo maior nas regiões próximas ao periélio.",
+"A velocidade orbital é sempre zero no periélio.",
+"Somente planetas circulares obedecem à Segunda Lei de Kepler."
+],
+answer:2,
+explanation:"A Segunda Lei estabelece que a linha que liga o planeta à estrela varre áreas iguais em tempos iguais. Em uma órbita elíptica, isso implica maior velocidade nas proximidades do periélio e menor velocidade nas proximidades do afélio."
+},
+
+{
+subject:"História",
+question:"Durante regimes autoritários, o controle de universidades e instituições científicas pode ocorrer mesmo quando não há uma proibição explícita de toda atividade científica. Qual situação representa melhor esse tipo de controle?",
+options:[
+"Financiamento automático de toda pesquisa sem interferência.",
+"Cassação de pesquisadores por razões políticas e restrição da liberdade acadêmica.",
+"Ampliação irrestrita da liberdade de expressão.",
+"Eliminação de qualquer relação entre ciência e política.",
+"Substituição de todos os cientistas por estudantes."
+],
+answer:1,
+explanation:"A repressão política pode atingir cientistas por meio de cassações, perseguições, censura e restrições institucionais. O caso de Manguinhos é um exemplo histórico desse tipo de interferência."
+},
+
+{
+subject:"Matemática",
+question:"Um tanque cilíndrico possui raio de 2 m e altura de 5 m. Considere π=3. Se outro tanque possui o mesmo volume, mas tem base quadrada de lado 3 m, qual deve ser aproximadamente sua altura?",
+options:[
+"4 m",
+"6,67 m",
+"8 m",
+"10 m",
+"20 m"
+],
+answer:1,
+explanation:"O volume do cilindro é V=πr²h = 3·4·5 = 60 m³. A base quadrada possui área 3²=9 m². Portanto, a altura necessária é 60/9 ≈ 6,67 m."
+}
+
+];
+
+
+/* =========================================================
+   VARIÁVEIS DO JOGO
+========================================================= */
+
+let currentQuestions=[];
+let currentIndex=0;
+let score=0;
+let streak=0;
+let gameMode="";
+let answered=false;
+
+
+/* =========================================================
+   INICIAR JOGO
+========================================================= */
+
+function startGame(mode){
+
+    gameMode=mode;
+
+    currentIndex=0;
+    score=0;
+    streak=0;
+    answered=false;
+
+    if(mode==="caos"){
+
+        currentQuestions=[...questions];
+
+        shuffle(currentQuestions);
+
+        document.getElementById("modeName").textContent="🌪️ MODO CAOS";
+
+    }
+
+    else if(mode==="impossivel"){
+
+        currentQuestions=[
+            ...impossibleQuestions,
+            ...questions
+        ];
+
+        shuffle(currentQuestions);
+
+        document.getElementById("modeName").innerHTML=
+            '<span class="impossible-title">☠️ MODO IMPOSSÍVEL</span>';
+
+        document.getElementById("lives").classList.remove("hidden");
+
+    }
+
+    else{
+
+        currentQuestions=questions.filter(q=>q.subject===mode);
+
+        shuffle(currentQuestions);
+
+        document.getElementById("modeName").textContent=
+            "📚 "+mode;
+
+        document.getElementById("lives").classList.add("hidden");
+    }
+
+    document.getElementById("menu").classList.add("hidden");
+    document.getElementById("result").classList.add("hidden");
+    document.getElementById("game").classList.remove("hidden");
+
+    if(mode==="impossivel"){
+        document.getElementById("game").classList.add("impossible-game");
+    }else{
+        document.getElementById("game").classList.remove("impossible-game");
+    }
+
+    loadQuestion();
+}
+
+
+/* =========================================================
+   EMBARALHAR
+========================================================= */
+
+function shuffle(array){
+
+    for(let i=array.length-1;i>0;i--){
+
+        const j=Math.floor(Math.random()*(i+1));
+
+        [array[i],array[j]]=[array[j],array[i]];
+    }
+
+    return array;
+}
+
+
+/* =========================================================
+   CARREGAR QUESTÃO
+========================================================= */
+
+function loadQuestion(){
+
+    const q=currentQuestions[currentIndex];
+
+    answered=false;
+
+    document.getElementById("questionCounter").textContent=
+        `${currentIndex+1}/${currentQuestions.length}`;
+
+    document.getElementById("qNumber").textContent=
+        q.title || `Questão ${currentIndex+1}`;
+
+    document.getElementById("subjectBadge").textContent=
+        q.subject;
+
+    document.getElementById("questionText").textContent=
+        q.question;
+
+    document.getElementById("score").textContent=score;
+
+    document.getElementById("streak").textContent=streak;
+
+    const progress=
+        ((currentIndex)/currentQuestions.length)*100;
+
+    document.getElementById("progressBar").style.width=
+        progress+"%";
+
+    const options=document.getElementById("options");
+
+    options.innerHTML="";
+
+    q.options.forEach((option,index)=>{
+
+        const button=document.createElement("button");
+
+        button.className="option";
+
+        button.textContent=
+            String.fromCharCode(65+index)+") "+option;
+
+        button.onclick=()=>answerQuestion(index,button);
+
+        options.appendChild(button);
+
+    });
+
+    document.getElementById("explanation").innerHTML="";
+
+    document.getElementById("nextButton")
+        .classList.add("hidden");
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+
+/* =========================================================
+   RESPONDER
+========================================================= */
+
+function answerQuestion(index,button){
+
+    if(answered) return;
+
+    answered=true;
+
+    const q=currentQuestions[currentIndex];
+
+    const allOptions=
+        document.querySelectorAll(".option");
+
+    allOptions.forEach((option,i)=>{
+
+        option.disabled=true;
+
+        if(i===q.answer){
+            option.classList.add("correct");
+        }
+
+    });
+
+    if(index===q.answer){
+
+        button.classList.add("correct");
+
+        streak++;
+
+        score += 100 + (streak-1)*25;
+
+        document.getElementById("score").textContent=score;
+
+        document.getElementById("streak").textContent=streak;
+
+        document.getElementById("explanation").innerHTML=
+            `<div class="explanation" style="border-left-color:#20c982">
+                <strong style="color:#45e6a1">✓ CORRETA!</strong><br>
+                Muito bem! Você ganhou pontos pela resposta correta.
+            </div>`;
+
+        document.getElementById("nextButton")
+            .classList.remove("hidden");
+
+    }
+
+    else{
+
+        button.classList.add("wrong");
+
+        streak=0;
+
+        document.getElementById("streak").textContent=0;
+
+        document.getElementById("explanation").innerHTML=
+            `<div class="explanation">
+                <strong>✗ RESPOSTA ERRADA</strong><br><br>
+                <b>Gabarito:</b>
+                ${String.fromCharCode(65+q.answer)}) ${q.options[q.answer]}
+                <br><br>
+                <b>Por quê?</b><br>
+                ${q.explanation}
+            </div>`;
+
+        if(gameMode==="impossivel"){
+
+            setTimeout(()=>{
+
+                alert(
+                    "☠️ VOCÊ ERROU!\n\n" +
+                    "O Modo Impossível reiniciará desde a questão 1."
+                );
+
+                currentIndex=0;
+                score=0;
+                streak=0;
+
+                shuffle(currentQuestions);
+
+                loadQuestion();
+
+            },700);
+
+        }
+        else{
+
+            document.getElementById("nextButton")
+                .classList.remove("hidden");
+
+        }
+    }
+}
+
+
+/* =========================================================
+   PRÓXIMA
+========================================================= */
+
+function nextQuestion(){
+
+    currentIndex++;
+
+    if(currentIndex>=currentQuestions.length){
+
+        finishGame();
+
+        return;
+    }
+
+    loadQuestion();
+}
+
+
+/* =========================================================
+   FINAL
+========================================================= */
+
+function finishGame(){
+
+    document.getElementById("game")
+        .classList.add("hidden");
+
+    document.getElementById("result")
+        .classList.remove("hidden");
+
+    document.getElementById("finalScore")
+        .textContent=score;
+
+    let percentage=
+        Math.round((score/(currentQuestions.length*100))*100);
+
+    let message="";
+
+    if(percentage>=90){
+
+        message=
+            "🔥 Excelente! Seu desempenho foi de nível olímpico.";
+
+    }else if(percentage>=70){
+
+        message=
+            "💪 Muito bom! Você está avançando bastante.";
+
+    }else if(percentage>=50){
+
+        message=
+            "📚 Bom começo. Continue treinando os conteúdos em que teve dificuldade.";
+
+    }else{
+
+        message=
+            "🚀 Continue estudando. Cada erro mostra exatamente o que você precisa revisar.";
+
+    }
+
+    document.getElementById("resultMessage")
+        .textContent=message+
+        ` Você terminou com ${score} pontos.`;
+}
+
+
+/* =========================================================
+   REINICIAR
+========================================================= */
+
+function restartGame(){
+
+    document.getElementById("result")
+        .classList.add("hidden");
+
+    document.getElementById("game")
+        .classList.remove("hidden");
+
+    startGame(gameMode);
+}
+
+
+/* =========================================================
+   VOLTAR AO MENU
+========================================================= */
+
+function backToMenu(){
+
+    document.getElementById("game")
+        .classList.add("hidden");
+
+    document.getElementById("result")
+        .classList.add("hidden");
+
+    document.getElementById("menu")
+        .classList.remove("hidden");
+
+    document.getElementById("lives")
+        .classList.add("hidden");
+}
+
+
+/* =========================================================
+   TECLADO
+========================================================= */
+
+document.addEventListener("keydown",function(event){
+
+    if(document.getElementById("game").classList.contains("hidden"))
+        return;
+
+    const key=event.key.toUpperCase();
+
+    if(["A","B","C","D","E"].includes(key)){
+
+        const index=key.charCodeAt(0)-65;
+
+        const buttons=
+            document.querySelectorAll(".option");
+
+        if(buttons[index]){
+            buttons[index].click();
+        }
+    }
+
+    if(event.key==="Enter" && answered){
+
+        const next=
+            document.getElementById("nextButton");
+
+        if(!next.classList.contains("hidden")){
+            next.click();
+        }
+    }
+
+});
+
+</script>
+
+</body>
+</html>
